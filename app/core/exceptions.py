@@ -70,6 +70,17 @@ class ServiceUnavailableError(AppBaseError):
         )
 
 
+class UpstreamTimeoutError(AppBaseError):
+    """Raised when an integrated downstream service times out."""
+
+    def __init__(self, message: str = "Downstream AI service timed out.") -> None:
+        super().__init__(
+            message=message,
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            error_code="UPSTREAM_TIMEOUT",
+        )
+
+
 class UpstreamIntegrationError(AppBaseError):
     """Raised when an integrated downstream service returns an invalid response."""
 
@@ -117,6 +128,7 @@ def _http_code_to_error_code(status_code: int) -> str:
         429: "RATE_LIMIT_EXCEEDED",
         502: "BAD_GATEWAY",
         503: "SERVICE_UNAVAILABLE",
+        504: "GATEWAY_TIMEOUT",
     }
     return mapping.get(status_code, f"HTTP_{status_code}")
 

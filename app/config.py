@@ -119,7 +119,10 @@ class Settings(BaseModel):
     def normalize_ai_url(cls, value: str | None) -> str | None:
         if value is None or not value.strip():
             return None
-        return value.strip().rstrip("/")
+        cleaned = value.strip().rstrip("/")
+        if not cleaned.startswith(("http://", "https://")):
+            raise ValueError("AI_SERVICE_URL must start with 'http://' or 'https://'.")
+        return cleaned
 
     @model_validator(mode="after")
     def validate_cross_fields(self) -> Settings:
@@ -127,6 +130,10 @@ class Settings(BaseModel):
             raise ValueError(
                 f"DEFAULT_LANGUAGE '{self.default_language}' must be in "
                 "SUPPORTED_LANGUAGES."
+            )
+        if self.cors_allow_credentials and "*" in self.cors_origins:
+            raise ValueError(
+                "CORS_ORIGINS cannot contain '*' when CORS_ALLOW_CREDENTIALS is true."
             )
         return self
 

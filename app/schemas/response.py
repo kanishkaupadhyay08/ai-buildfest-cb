@@ -60,6 +60,7 @@ class QueryResponse(BaseModel):
                     "answer": "Response will be provided by the integrated AI module",
                     "language": "pa",
                     "sources": [],
+                    "is_mock": True,
                     "error": None,
                 }
             ]
@@ -77,6 +78,12 @@ class QueryResponse(BaseModel):
     sources: list[SourceReference] = Field(
         default_factory=list,
         description="Supporting public information references.",
+    )
+    is_mock: bool = Field(
+        default=False,
+        description=(
+            "True when returned by the placeholder stub rather than a live AI module."
+        ),
     )
     error: ErrorDetail | str | None = Field(
         default=None,

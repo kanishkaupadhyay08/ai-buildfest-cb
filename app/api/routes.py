@@ -91,6 +91,7 @@ async def health_check(
         422: {"model": ErrorResponse, "description": "Validation or language error"},
         502: {"model": ErrorResponse, "description": "Upstream AI integration error"},
         503: {"model": ErrorResponse, "description": "AI service unavailable"},
+        504: {"model": ErrorResponse, "description": "AI service timed out"},
     },
 )
 async def submit_query(

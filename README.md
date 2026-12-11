@@ -107,17 +107,18 @@ Returns non-sensitive configuration for the frontend: `default_language`, `suppo
 ```
 Optional fields: `session_id` (string), `metadata` (object).
 
-**Response (`200 OK` — `QueryResponse`)**
+**Response (`200 OK` — `QueryResponse` in placeholder mode)**
 ```json
 {
   "success": true,
   "answer": "Response will be provided by the integrated AI module",
   "language": "pa",
   "sources": [],
+  "is_mock": true,
   "error": null
 }
 ```
-When the AI/RAG pipeline provides citations, `sources` accepts objects with `{ "title", "url", "snippet", "score" }` (and allows extra fields).
+When an external AI service is configured via `AI_SERVICE_URL`, `is_mock` is `false`. When the AI/RAG pipeline provides citations, `sources` accepts objects with `{ "title", "url", "snippet", "score" }` (and allows extra fields).
 
 ### `POST /api/v1/feedback` — Submit User Feedback
 

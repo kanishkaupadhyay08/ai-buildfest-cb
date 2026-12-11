@@ -16,7 +16,11 @@ from fastapi import Depends
 from pydantic import ValidationError
 
 from app.config import Settings, get_settings
-from app.core.exceptions import ServiceUnavailableError, UpstreamIntegrationError
+from app.core.exceptions import (
+    ServiceUnavailableError,
+    UpstreamIntegrationError,
+    UpstreamTimeoutError,
+)
 from app.core.logging import get_logger
 from app.schemas.request import QueryRequest
 from app.schemas.response import QueryResponse
@@ -49,6 +53,7 @@ class PlaceholderAIPipelineService:
             answer=PLACEHOLDER_ANSWER,
             language=request.language,
             sources=[],
+            is_mock=True,
             error=None,
         )
 
@@ -79,6 +84,9 @@ class HttpAIPipelineService:
                     json=request.model_dump(exclude_none=True),
                     headers=headers,
                 )
+        except httpx.TimeoutException as exc:
+            logger.error("AI service request timed out after %.1fs", self._timeout)
+            raise UpstreamTimeoutError("AI service timed out.") from exc
         except httpx.RequestError as exc:
             logger.error("Failed to reach AI service: %s", exc.__class__.__name__)
             raise ServiceUnavailableError(
@@ -89,7 +97,7 @@ class HttpAIPipelineService:
             raise ServiceUnavailableError(
                 f"AI service returned server error ({response.status_code})."
             )
-        if response.status_code >= 400:
+        if not response.is_success:
             raise UpstreamIntegrationError(
                 f"AI service rejected the request ({response.status_code})."
             )

@@ -6,6 +6,7 @@ import httpx
 import pytest
 from fastapi import status
 from fastapi.testclient import TestClient
+from pydantic import SecretStr, ValidationError
 
 from app.config import Settings
 from app.main import create_app
@@ -69,8 +70,117 @@ def test_query_endpoint_placeholder_contract(client: TestClient) -> None:
         "answer": PLACEHOLDER_ANSWER,
         "language": "pa",
         "sources": [],
+        "is_mock": True,
         "error": None,
     }
+
+
+def test_health_and_config_in_configured_mode(test_settings: Settings) -> None:
+    configured = test_settings.model_copy(
+        update={
+            "ai_service_url": "https://ai.internal.local",
+            "ai_service_api_key": SecretStr("top-secret-key"),
+        }
+    )
+    app = create_app(settings=configured)
+
+    with TestClient(app) as custom_client:
+        health = custom_client.get("/health")
+        config = custom_client.get("/api/v1/config")
+
+    assert health.status_code == status.HTTP_200_OK
+    assert health.json()["ai_integration_status"] == "configured"
+
+    assert config.status_code == status.HTTP_200_OK
+    config_data = config.json()
+    assert config_data["features"]["ai_pipeline_connected"] is True
+    assert "top-secret-key" not in config.text
+    assert "ai.internal.local" not in config.text
+
+
+def test_query_endpoint_configured_mode_forwards_and_returns_live_response(
+    test_settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    captured_request: dict[str, object] = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured_request["url"] = str(request.url)
+        captured_request["auth"] = request.headers.get("Authorization")
+        captured_request["body"] = request.content.decode("utf-8")
+        return httpx.Response(
+            200,
+            json={
+                "success": True,
+                "answer": "Live AI answer for Punjab ration card.",
+                "language": "pa",
+                "sources": [{"title": "Official Portal", "score": 0.95}],
+                "error": None,
+            },
+        )
+
+    transport = httpx.MockTransport(handler)
+    original_async_client = httpx.AsyncClient
+
+    def mock_async_client(*args, **kwargs):
+        captured_request["timeout"] = kwargs.get("timeout")
+        kwargs["transport"] = transport
+        return original_async_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", mock_async_client)
+
+    configured = test_settings.model_copy(
+        update={
+            "ai_service_url": "https://ai.internal.local/",
+            "ai_service_api_key": SecretStr("live-secret"),
+            "ai_service_timeout_seconds": 12.5,
+        }
+    )
+    app = create_app(settings=configured)
+
+    with TestClient(app) as custom_client:
+        response = custom_client.post(
+            "/api/v1/query",
+            json={
+                "query": "Ration card steps?",
+                "language": "pa",
+                "session_id": "sess-42",
+                "metadata": {"district": "Amritsar"},
+            },
+        )
+
+    assert response.status_code == status.HTTP_200_OK
+    data = response.json()
+    assert data["success"] is True
+    assert data["is_mock"] is False
+    assert data["answer"] == "Live AI answer for Punjab ration card."
+    assert data["sources"][0]["title"] == "Official Portal"
+    assert captured_request["url"] == "https://ai.internal.local/query"
+    assert captured_request["auth"] == "Bearer live-secret"
+    assert captured_request["timeout"] == 12.5
+    assert '"session_id":"sess-42"' in str(captured_request["body"])
+
+
+def test_settings_rejects_invalid_ai_service_url_scheme() -> None:
+    with pytest.raises(ValidationError):
+        Settings(ai_service_url="localhost:9000")
+
+
+def test_settings_rejects_wildcard_cors_with_credentials() -> None:
+    with pytest.raises(ValidationError):
+        Settings(cors_origins=["*"], cors_allow_credentials=True)
+
+    safe_wildcard = Settings(cors_origins=["*"], cors_allow_credentials=False)
+    assert safe_wildcard.cors_origins == ["*"]
+
+
+def test_settings_masks_api_key_in_string_representation() -> None:
+    configured = Settings(
+        ai_service_url="https://ai.internal.local",
+        ai_service_api_key=SecretStr("masked-check-token"),
+    )
+    assert "masked-check-token" not in str(configured)
+    assert "masked-check-token" not in repr(configured)
 
 
 def test_query_endpoint_normalizes_whitespace_and_language(client: TestClient) -> None:
@@ -223,6 +333,84 @@ def test_http_ai_pipeline_service_handles_invalid_upstream_payload(
     data = response.json()
     assert data["success"] is False
     assert data["error"]["code"] == "UPSTREAM_INTEGRATION_ERROR"
+
+
+def test_http_ai_pipeline_service_handles_timeout(
+    test_settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def timeout_handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("Upstream read timed out", request=request)
+
+    transport = httpx.MockTransport(timeout_handler)
+    original_async_client = httpx.AsyncClient
+
+    def mock_async_client(*args, **kwargs):
+        kwargs["transport"] = transport
+        return original_async_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", mock_async_client)
+
+    configured = test_settings.model_copy(
+        update={"ai_service_url": "https://ai.internal.local"}
+    )
+    app = create_app(settings=configured)
+
+    with TestClient(app) as custom_client:
+        response = custom_client.post(
+            "/api/v1/query",
+            json={"query": "Ration card process?", "language": "pa"},
+        )
+
+    assert response.status_code == status.HTTP_504_GATEWAY_TIMEOUT
+    data = response.json()
+    assert data["success"] is False
+    assert data["error"]["code"] == "UPSTREAM_TIMEOUT"
+
+
+@pytest.mark.parametrize(
+    ("upstream_status", "expected_status", "expected_code"),
+    [
+        (500, status.HTTP_503_SERVICE_UNAVAILABLE, "SERVICE_UNAVAILABLE"),
+        (503, status.HTTP_503_SERVICE_UNAVAILABLE, "SERVICE_UNAVAILABLE"),
+        (400, status.HTTP_502_BAD_GATEWAY, "UPSTREAM_INTEGRATION_ERROR"),
+        (422, status.HTTP_502_BAD_GATEWAY, "UPSTREAM_INTEGRATION_ERROR"),
+    ],
+)
+def test_http_ai_pipeline_service_maps_upstream_http_errors(
+    test_settings: Settings,
+    monkeypatch: pytest.MonkeyPatch,
+    upstream_status: int,
+    expected_status: int,
+    expected_code: str,
+) -> None:
+    def error_handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(upstream_status, json={"detail": "upstream error"})
+
+    transport = httpx.MockTransport(error_handler)
+    original_async_client = httpx.AsyncClient
+
+    def mock_async_client(*args, **kwargs):
+        kwargs["transport"] = transport
+        return original_async_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", mock_async_client)
+
+    configured = test_settings.model_copy(
+        update={"ai_service_url": "https://ai.internal.local"}
+    )
+    app = create_app(settings=configured)
+
+    with TestClient(app) as custom_client:
+        response = custom_client.post(
+            "/api/v1/query",
+            json={"query": "Ration card process?", "language": "pa"},
+        )
+
+    assert response.status_code == expected_status
+    data = response.json()
+    assert data["success"] is False
+    assert data["error"]["code"] == expected_code
 
 
 def test_malformed_json_returns_422(client: TestClient) -> None:
