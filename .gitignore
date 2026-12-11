@@ -1,31 +1,6 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-*.egg-info/
-dist/
-build/
-.pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Virtual environments
+﻿node_modules/
 .venv/
 venv/
-env/
-
-# Environment variables & local secrets
+__pycache__/
 .env
-.env.*
-!.env.example
-
-# IDE & OS
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-logs/
+dist/

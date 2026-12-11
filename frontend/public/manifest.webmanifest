@@ -1,0 +1,18 @@
+{
+  "name": "YojanaSetu AI — Government Scheme Assistant",
+  "short_name": "YojanaSetu AI",
+  "description": "Discover Indian government schemes, eligibility, benefits, required documents, and application steps in English, Hindi, and Marathi.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#0B2545",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
