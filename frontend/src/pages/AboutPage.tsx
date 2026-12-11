@@ -1,10 +1,6 @@
 import React from "react";
-import {
-  CheckCircle2,
-  RefreshCw,
-  Server,
-  ShieldCheck,
-} from "lucide-react";
+import { Check, Info, RefreshCw, Server } from "lucide-react";
+import { DocumentsIcon, OfficialTrustIcon } from "../components/CivicIcons";
 import { useLanguage } from "../context/LanguageContext";
 import { API_BASE_URL } from "../services/apiClient";
 
@@ -34,8 +30,13 @@ export const AboutPage: React.FC = () => {
 
       {/* Mission Card */}
       <div className="civic-card p-6 sm:p-8 border-l-4 border-l-navy-900">
-        <h2 className="text-lg font-bold text-navy-950">
-          {t.aboutPage.missionTitle}
+        <h2 className="flex items-center gap-2 text-lg font-bold text-navy-950">
+          <Info
+            className="h-5 w-5 text-navy-900 shrink-0"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+          <span>{t.aboutPage.missionTitle}</span>
         </h2>
         <p className="mt-2.5 text-sm sm:text-base text-civic-secondary leading-relaxed">
           {t.aboutPage.missionBody}
@@ -45,8 +46,9 @@ export const AboutPage: React.FC = () => {
       {/* Scope & Trust Standards */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="civic-card p-6">
-          <h2 className="text-base font-bold text-navy-950">
-            {t.aboutPage.scopeTitle}
+          <h2 className="flex items-center gap-2 text-base font-bold text-navy-950">
+            <DocumentsIcon className="h-5 w-5 shrink-0" />
+            <span>{t.aboutPage.scopeTitle}</span>
           </h2>
           <ul className="mt-4 space-y-3">
             {t.aboutPage.scopeItems.map((item) => (
@@ -54,8 +56,9 @@ export const AboutPage: React.FC = () => {
                 key={item}
                 className="flex items-start gap-2.5 text-sm text-civic-secondary"
               >
-                <CheckCircle2
+                <Check
                   className="h-4 w-4 text-civic-green shrink-0 mt-0.5"
+                  strokeWidth={2}
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -66,7 +69,7 @@ export const AboutPage: React.FC = () => {
 
         <div className="civic-card p-6">
           <h2 className="text-base font-bold text-navy-950 flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-navy-900" aria-hidden="true" />
+            <OfficialTrustIcon className="h-5 w-5 shrink-0" />
             <span>{t.aboutPage.standardsTitle}</span>
           </h2>
           <ul className="mt-4 space-y-3">
@@ -75,8 +78,9 @@ export const AboutPage: React.FC = () => {
                 key={item}
                 className="flex items-start gap-2.5 text-sm text-civic-secondary"
               >
-                <CheckCircle2
-                  className="h-4 w-4 text-navy-700 shrink-0 mt-0.5"
+                <Check
+                  className="h-4 w-4 text-navy-900 shrink-0 mt-0.5"
+                  strokeWidth={2}
                   aria-hidden="true"
                 />
                 <span>{item}</span>
@@ -90,7 +94,11 @@ export const AboutPage: React.FC = () => {
       <div className="civic-card p-6 bg-civic-bg">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <Server className="h-5 w-5 text-navy-900" aria-hidden="true" />
+            <Server
+              className="h-5 w-5 text-navy-900"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <h2 className="text-base font-bold text-navy-950">
               {t.aboutPage.systemStatusTitle}
             </h2>
@@ -100,7 +108,11 @@ export const AboutPage: React.FC = () => {
             onClick={() => void refreshBackendStatus()}
             className="civic-btn-secondary py-1.5 px-3 text-xs"
           >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+            <RefreshCw
+              className="h-3.5 w-3.5 text-navy-900"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
             <span>Refresh</span>
           </button>
         </div>

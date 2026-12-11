@@ -1,20 +1,16 @@
 import React from "react";
+import { ArrowRight, MessageCircle, Mic, Search } from "lucide-react";
 import {
-  ArrowRight,
-  BadgeCheck,
-  BookOpen,
-  CheckCircle2,
-  Compass,
-  FileCheck2,
-  Globe,
-  Languages,
-  ListChecks,
-  MessageSquare,
-  Mic,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+  BenefitsIcon,
+  DocumentsIcon,
+  EligibilityIcon,
+  MobileAccessIcon,
+  MultilingualIcon,
+  OfficialTrustIcon,
+  PlainBookIcon,
+  ProcessIcon,
+  VoiceMicIcon,
+} from "../components/CivicIcons";
 import { useLanguage } from "../context/LanguageContext";
 import { EXAMPLE_QUESTIONS, SUPPORTED_LANGUAGES } from "../i18n/translations";
 import { AppRoute, SupportedLanguageCode } from "../types/api";
@@ -31,17 +27,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   const { language, setLanguage, t } = useLanguage();
 
   const discoverIcons = [
-    BadgeCheck,
-    Sparkles,
-    FileCheck2,
-    ListChecks,
+    EligibilityIcon,
+    BenefitsIcon,
+    DocumentsIcon,
+    ProcessIcon,
   ];
 
   const whyIcons = [
-    BookOpen,
-    Mic,
-    ShieldCheck,
-    Smartphone,
+    PlainBookIcon,
+    VoiceMicIcon,
+    OfficialTrustIcon,
+    MobileAccessIcon,
   ];
 
   return (
@@ -62,10 +58,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {/* Hero Copy */}
             <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-2 rounded-md border border-navy-100 bg-navy-50 px-3 py-1.5 text-xs sm:text-sm font-semibold text-navy-900">
-                <ShieldCheck
-                  className="h-4 w-4 text-civic-green shrink-0"
-                  aria-hidden="true"
-                />
+                <OfficialTrustIcon className="h-4 w-4 shrink-0" />
                 <span>{t.hero.badge}</span>
               </div>
 
@@ -84,9 +77,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => onNavigate("assistant")}
                   className="civic-btn-saffron px-6 py-3.5 text-base"
                 >
-                  <MessageSquare className="h-5 w-5" aria-hidden="true" />
+                  <MessageCircle
+                    className="h-5 w-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                   <span>{t.hero.primaryCta}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </button>
 
                 <button
@@ -94,7 +95,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => onNavigate("schemes")}
                   className="civic-btn-secondary px-6 py-3.5 text-base"
                 >
-                  <Compass className="h-5 w-5 text-navy-700" aria-hidden="true" />
+                  <Search
+                    className="h-5 w-5 text-navy-900"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                   <span>{t.hero.secondaryCta}</span>
                 </button>
               </div>
@@ -102,10 +107,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               {/* Tri-language Accessibility Strip */}
               <div className="mt-8 flex flex-wrap items-center gap-2.5 pt-6 border-t border-civic-border/80">
                 <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-civic-secondary mr-1">
-                  <Languages
-                    className="h-4 w-4 text-navy-700"
-                    aria-hidden="true"
-                  />
+                  <MultilingualIcon className="h-4 w-4 shrink-0" />
                   <span>{t.hero.languageStripLabel}</span>
                 </span>
                 {SUPPORTED_LANGUAGES.map((lang) => {
@@ -133,10 +135,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="lg:col-span-5">
               <div className="civic-card overflow-hidden border-civic-border shadow-elevated">
                 <div className="bg-navy-900 px-5 py-3.5 text-white flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="h-2.5 w-2.5 rounded-full bg-saffron-500"
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src="/assets/logo-symbol-light.svg"
+                      alt=""
                       aria-hidden="true"
+                      className="h-5 w-5 shrink-0"
                     />
                     <span className="text-sm font-semibold">
                       {t.hero.previewHeader}
@@ -153,8 +157,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-navy-700">
                       <span>{t.hero.previewQuestionLabel}</span>
                       <span className="inline-flex items-center gap-1 text-saffron-700">
-                        <Mic className="h-3 w-3" aria-hidden="true" />
-                        <span>{SUPPORTED_LANGUAGES.find((l) => l.code === language)?.nativeName}</span>
+                        <Mic
+                          className="h-3.5 w-3.5"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {
+                            SUPPORTED_LANGUAGES.find((l) => l.code === language)
+                              ?.nativeName
+                          }
+                        </span>
                       </span>
                     </div>
                     <p className="mt-1 text-sm sm:text-base font-semibold text-navy-950">
@@ -165,11 +178,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   {/* Structured Info Highlights */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="rounded-md border border-civic-border bg-civic-bg p-3">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-navy-900">
-                        <BadgeCheck
-                          className="h-4 w-4 text-civic-green shrink-0"
-                          aria-hidden="true"
-                        />
+                      <div className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                        <EligibilityIcon className="h-5 w-5 shrink-0" />
                         <span>{t.hero.previewEligibilityTitle}</span>
                       </div>
                       <p className="mt-1.5 text-xs text-civic-secondary leading-relaxed">
@@ -178,11 +188,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     </div>
 
                     <div className="rounded-md border border-civic-border bg-civic-bg p-3">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-navy-900">
-                        <FileCheck2
-                          className="h-4 w-4 text-saffron-600 shrink-0"
-                          aria-hidden="true"
-                        />
+                      <div className="flex items-center gap-2 text-xs font-semibold text-navy-900">
+                        <DocumentsIcon className="h-5 w-5 shrink-0" />
                         <span>{t.hero.previewDocsTitle}</span>
                       </div>
                       <p className="mt-1.5 text-xs text-civic-secondary leading-relaxed">
@@ -194,10 +201,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   {/* Official Source Footer Strip */}
                   <div className="flex items-center justify-between rounded-md border border-emerald-200 bg-emerald-50/70 px-3.5 py-2.5 text-xs text-emerald-900">
                     <div className="flex items-center gap-2 font-medium">
-                      <CheckCircle2
-                        className="h-4 w-4 text-civic-green shrink-0"
-                        aria-hidden="true"
-                      />
+                      <OfficialTrustIcon className="h-5 w-5 shrink-0" />
                       <span>{t.hero.previewSourceText}</span>
                     </div>
                   </div>
@@ -233,7 +237,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 className="civic-card p-6 flex flex-col justify-between transition-shadow hover:shadow-elevated"
               >
                 <div>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-navy-900 text-sm font-bold text-white">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-navy-900 text-sm font-bold text-white">
                     {step.stepNumber}
                   </div>
                   <h3 className="mt-4 text-lg font-bold text-navy-950">
@@ -266,16 +270,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {t.discover.items.map((item, idx) => {
-              const Icon = discoverIcons[idx] ?? BadgeCheck;
+              const Icon = discoverIcons[idx] ?? EligibilityIcon;
               return (
                 <div
                   key={item.title}
                   className="civic-card p-5 border-t-4 border-t-navy-900 transition-shadow hover:shadow-elevated"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-md bg-navy-50 text-navy-900">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-4 text-base font-bold text-navy-950">
+                  <Icon className="h-7 w-7" />
+                  <h3 className="mt-3.5 text-base font-bold text-navy-950">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm text-civic-secondary leading-relaxed">
@@ -324,8 +326,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                       >
                         {lang.nativeName}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded bg-navy-50 px-2.5 py-1 text-xs font-semibold text-navy-800">
-                        <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 rounded bg-navy-50 px-2.5 py-1 text-xs font-semibold text-navy-800">
+                        <MultilingualIcon className="h-4 w-4 shrink-0" />
                         <span>{lang.name}</span>
                       </span>
                     </div>
@@ -349,7 +351,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     className="mt-5 civic-btn-secondary w-full py-2.5 text-sm justify-between"
                   >
                     <span>{t.languagesSection.tryInLanguage}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight
+                      className="h-4 w-4"
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
               );
@@ -375,15 +381,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {t.whyPlatform.points.map((point, idx) => {
-              const Icon = whyIcons[idx] ?? ShieldCheck;
+              const Icon = whyIcons[idx] ?? OfficialTrustIcon;
               return (
                 <div
                   key={point.title}
                   className="civic-card p-6 flex items-start gap-4"
                 >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-navy-900 text-white">
-                    <Icon className="h-5 w-5 text-saffron-500" aria-hidden="true" />
-                  </div>
+                  <Icon className="h-7 w-7 shrink-0 mt-0.5" />
                   <div>
                     <h3 className="text-base font-bold text-navy-950">
                       {point.title}
@@ -416,9 +420,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               onClick={() => onNavigate("assistant")}
               className="civic-btn-saffron px-6 py-3.5 text-base w-full md:w-auto"
             >
-              <MessageSquare className="h-5 w-5" aria-hidden="true" />
+              <MessageCircle
+                className="h-5 w-5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <span>{t.ctaBanner.button}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight
+                className="h-4 w-4"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </button>
           </div>
         </div>

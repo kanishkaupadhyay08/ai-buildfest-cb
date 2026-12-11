@@ -1,8 +1,9 @@
 import React from "react";
-import { ExternalLink, Landmark } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { SUPPORTED_LANGUAGES } from "../i18n/translations";
 import { AppRoute } from "../types/api";
+import { BrandLogo } from "./BrandLogo";
 
 interface FooterProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
@@ -17,17 +18,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Summary */}
           <div>
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-md bg-navy-800 border border-navy-700">
-                <Landmark
-                  className="h-5 w-5 text-saffron-500"
-                  aria-hidden="true"
-                />
-              </div>
-              <span className="text-lg font-bold text-white">
-                {t.brand.name}
-              </span>
-            </div>
+            <BrandLogo variant="light" showTagline={false} size="sm" />
             <p className="mt-3 text-sm text-slate-300 leading-relaxed">
               {t.footer.description}
             </p>
@@ -112,7 +103,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
                 >
                   <span>myScheme.gov.in</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ExternalLink
+                    className="h-3.5 w-3.5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
               <li>
@@ -123,7 +118,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
                 >
                   <span>india.gov.in</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ExternalLink
+                    className="h-3.5 w-3.5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
               <li>
@@ -134,7 +133,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
                 >
                   <span>wcd.gov.in</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ExternalLink
+                    className="h-3.5 w-3.5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
             </ul>

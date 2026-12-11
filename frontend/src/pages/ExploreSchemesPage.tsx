@@ -1,15 +1,14 @@
 import React from "react";
+import { ArrowRight, ExternalLink, Info } from "lucide-react";
 import {
-  AlertCircle,
-  ArrowRight,
-  Briefcase,
-  ExternalLink,
-  GraduationCap,
-  HeartHandshake,
-  Home,
-  Sprout,
-  Users,
-} from "lucide-react";
+  AgricultureIcon,
+  CivicIconProps,
+  EducationIcon,
+  HousingIcon,
+  LivelihoodIcon,
+  PensionWalletIcon,
+  WomenChildIcon,
+} from "../components/CivicIcons";
 import { useLanguage } from "../context/LanguageContext";
 import { SupportedLanguageCode } from "../types/api";
 
@@ -17,13 +16,13 @@ interface ExploreSchemesPageProps {
   onAskWithLanguage: (lang: SupportedLanguageCode, prefillQuery?: string) => void;
 }
 
-const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  farmers: Sprout,
-  education: GraduationCap,
-  "women-child": HeartHandshake,
-  housing: Home,
-  "social-security": Users,
-  employment: Briefcase,
+const CATEGORY_ICONS: Record<string, React.FC<CivicIconProps>> = {
+  farmers: AgricultureIcon,
+  education: EducationIcon,
+  "women-child": WomenChildIcon,
+  housing: HousingIcon,
+  "social-security": PensionWalletIcon,
+  employment: LivelihoodIcon,
 };
 
 const OFFICIAL_PORTALS = [
@@ -69,8 +68,9 @@ export const ExploreSchemesPage: React.FC<ExploreSchemesPageProps> = ({
 
       {/* Verification Notice */}
       <div className="mt-6 flex items-start gap-3 rounded-md border border-amber-200 bg-amber-50/80 p-4 text-sm text-amber-950">
-        <AlertCircle
+        <Info
           className="h-5 w-5 text-saffron-700 shrink-0 mt-0.5"
+          strokeWidth={1.75}
           aria-hidden="true"
         />
         <p>{t.schemesPage.notice}</p>
@@ -79,17 +79,15 @@ export const ExploreSchemesPage: React.FC<ExploreSchemesPageProps> = ({
       {/* Category Grid */}
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {t.schemesPage.categories.map((category) => {
-          const Icon = CATEGORY_ICONS[category.id] ?? Sprout;
+          const Icon = CATEGORY_ICONS[category.id] ?? AgricultureIcon;
           return (
             <div
               key={category.id}
               className="civic-card p-6 flex flex-col justify-between transition-shadow hover:shadow-elevated"
             >
               <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-md bg-navy-50 text-navy-900 border border-navy-100">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h2 className="mt-4 text-lg font-bold text-navy-950">
+                <Icon className="h-7 w-7" />
+                <h2 className="mt-3.5 text-lg font-bold text-navy-950">
                   {category.title}
                 </h2>
                 <p className="mt-2 text-sm text-civic-secondary leading-relaxed">
@@ -105,7 +103,11 @@ export const ExploreSchemesPage: React.FC<ExploreSchemesPageProps> = ({
                 className="mt-5 civic-btn-primary w-full py-2.5 text-sm justify-between"
               >
                 <span>{t.schemesPage.askAboutTopic}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           );
@@ -136,7 +138,8 @@ export const ExploreSchemesPage: React.FC<ExploreSchemesPageProps> = ({
                     {portal.name}
                   </h3>
                   <ExternalLink
-                    className="h-4 w-4 shrink-0 text-navy-700"
+                    className="h-4 w-4 shrink-0 text-navy-900"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 </div>

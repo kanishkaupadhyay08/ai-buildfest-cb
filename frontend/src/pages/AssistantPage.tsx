@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
-  Landmark,
   Loader2,
   Mic,
   MicOff,
   RotateCcw,
   Send,
-  Sparkles,
   Trash2,
 } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
@@ -29,6 +27,7 @@ import {
 } from "../types/api";
 import { LanguageSelector } from "../components/LanguageSelector";
 import { SchemeAnswerCard } from "../components/SchemeAnswerCard";
+import { PlainBookIcon } from "../components/CivicIcons";
 
 interface AssistantPageProps {
   initialPrefillQuery?: string | null;
@@ -443,9 +442,12 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
       {/* Assistant Header Bar */}
       <div className="civic-card p-3.5 sm:p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-navy-900 text-white">
-            <Landmark className="h-5 w-5 text-saffron-500" aria-hidden="true" />
-          </div>
+          <img
+            src="/assets/logo-symbol.svg"
+            alt=""
+            aria-hidden="true"
+            className="h-9 w-9 shrink-0"
+          />
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-base sm:text-lg font-bold text-navy-950">
@@ -506,10 +508,8 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
         {/* Welcome Card & Example Question Chips */}
         {messages.length === 0 && (
           <div className="civic-card p-5 sm:p-7 space-y-6 bg-white">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-navy-50 text-navy-900 border border-navy-100">
-                <Sparkles className="h-5 w-5 text-saffron-600" aria-hidden="true" />
-              </div>
+            <div className="flex items-start gap-3">
+              <PlainBookIcon className="h-7 w-7 shrink-0 mt-0.5" />
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-navy-950">
                   {t.assistant.welcomeTitle}
@@ -731,9 +731,17 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
               }`}
             >
               {isListening ? (
-                <MicOff className="h-5 w-5" aria-hidden="true" />
+                <MicOff
+                  className="h-5 w-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               ) : (
-                <Mic className="h-5 w-5" aria-hidden="true" />
+                <Mic
+                  className="h-5 w-5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               )}
             </button>
 
@@ -769,7 +777,11 @@ export const AssistantPage: React.FC<AssistantPageProps> = ({
                 <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
               ) : (
                 <>
-                  <Send className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                  <Send
+                    className="h-4 w-4 sm:h-5 sm:w-5"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                   <span className="hidden sm:inline">{t.assistant.sendButton}</span>
                 </>
               )}

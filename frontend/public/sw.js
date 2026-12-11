@@ -1,5 +1,11 @@
-const CACHE_NAME = "yojanasetu-shell-v1";
-const SHELL_ASSETS = ["/", "/manifest.webmanifest", "/icons/icon.svg"];
+const CACHE_NAME = "yojanasetu-shell-v2";
+const SHELL_ASSETS = [
+  "/",
+  "/manifest.webmanifest",
+  "/assets/favicon.svg",
+  "/assets/logo-symbol.svg",
+  "/assets/logo-symbol-light.svg",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

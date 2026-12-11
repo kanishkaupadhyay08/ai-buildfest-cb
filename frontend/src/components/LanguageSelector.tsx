@@ -1,5 +1,5 @@
 import React from "react";
-import { Globe } from "lucide-react";
+import { Languages } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { SUPPORTED_LANGUAGES } from "../i18n/translations";
 import { SupportedLanguageCode } from "../types/api";
@@ -18,7 +18,11 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   if (variant === "compact") {
     return (
       <div className={`inline-flex items-center gap-1.5 ${className}`}>
-        <Globe className="h-4 w-4 text-navy-700 shrink-0" aria-hidden="true" />
+        <Languages
+          className="h-4 w-4 text-navy-900 shrink-0"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
         <label htmlFor="compact-language-select" className="sr-only">
           {t.nav.languageLabel}
         </label>

@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { ArrowRight, Landmark, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
 import { AppRoute } from "../types/api";
+import { BrandLogo } from "./BrandLogo";
 import { LanguageSelector } from "./LanguageSelector";
 
 interface NavbarProps {
@@ -96,19 +97,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={() => handleNav("home")}
-          className="flex items-center gap-3 text-left group focus-visible:rounded-md"
+          className="group focus-visible:rounded-md transition-opacity hover:opacity-90"
         >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-navy-900 text-white shadow-sm ring-1 ring-navy-800 group-hover:bg-navy-800 transition-colors">
-            <Landmark className="h-5 w-5 text-saffron-500" aria-hidden="true" />
-          </div>
-          <div>
-            <div className="text-base sm:text-lg font-bold tracking-tight text-navy-900 leading-tight">
-              {t.brand.name}
-            </div>
-            <div className="text-[11px] sm:text-xs font-medium text-civic-secondary leading-tight">
-              {t.brand.tagline}
-            </div>
-          </div>
+          <BrandLogo variant="dark" showTagline />
         </button>
 
         {/* Desktop Links */}
@@ -145,7 +136,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <span>{t.nav.getStarted}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight
+              className="h-4 w-4"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </button>
         </div>
 
@@ -160,9 +155,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-civic-border bg-white text-navy-900 hover:bg-civic-muted"
           >
             {mobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -196,7 +191,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="civic-btn-saffron w-full py-3 text-base"
               >
                 <span>{t.nav.getStarted}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight
+                  className="h-4 w-4"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </button>
             </div>
           </nav>
