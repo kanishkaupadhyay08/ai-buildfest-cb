@@ -2,7 +2,7 @@
 
 **Track 03 – AI for Social Impact & Regional Innovation | PS 03**
 
-This repository contains the modular, production-ready **FastAPI backend API layer** for the Regional Language Public Information platform. It is intentionally decoupled from AI model serving, RAG/embeddings, speech recognition/TTS, and frontend code so each module can be developed independently and integrated cleanly.
+This repository contains the modular, integration-ready **FastAPI backend API layer** for the Regional Language Public Information platform. It is intentionally decoupled from AI model serving, RAG/embeddings, speech recognition/TTS, and frontend code so each module can be developed independently and integrated cleanly.
 
 ---
 
