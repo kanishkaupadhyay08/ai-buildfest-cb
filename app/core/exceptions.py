@@ -60,7 +60,7 @@ class FeatureDisabledError(AppBaseError):
 
 
 class ServiceUnavailableError(AppBaseError):
-    """Raised when an integrated downstream service (e.g. AI pipeline) is unavailable."""
+    """Raised when a downstream service (e.g. AI pipeline) is unavailable."""
 
     def __init__(self, message: str = "Downstream AI service is unavailable.") -> None:
         super().__init__(

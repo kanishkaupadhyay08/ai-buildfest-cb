@@ -61,7 +61,7 @@ class QueryRequest(BaseModel):
         cleaned = value.strip().lower()
         if not LANGUAGE_CODE_PATTERN.match(cleaned):
             raise ValueError(
-                "Language must be a valid ISO language code such as 'en', 'hi', or 'pa'."
+                "Language must be a valid ISO code such as 'en', 'hi', or 'pa'."
             )
         return cleaned
 
@@ -124,7 +124,7 @@ class FeedbackRequest(BaseModel):
     query_id: str | None = Field(
         default=None,
         max_length=128,
-        description="Optional identifier linking feedback to a specific query response.",
+        description="Optional ID linking feedback to a specific query response.",
     )
     category: FeedbackCategory | None = Field(
         default=None,
@@ -150,7 +150,7 @@ class FeedbackRequest(BaseModel):
         cleaned = value.strip().lower()
         if not LANGUAGE_CODE_PATTERN.match(cleaned):
             raise ValueError(
-                "Language must be a valid ISO language code such as 'en', 'hi', or 'pa'."
+                "Language must be a valid ISO code such as 'en', 'hi', or 'pa'."
             )
         return cleaned
 

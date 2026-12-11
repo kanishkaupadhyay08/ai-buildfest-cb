@@ -109,7 +109,9 @@ class Settings(BaseModel):
     def normalize_supported_languages(cls, value: list[str]) -> list[str]:
         normalized = [lang.strip().lower() for lang in value if lang.strip()]
         if not normalized:
-            raise ValueError("SUPPORTED_LANGUAGES must contain at least one language code.")
+            raise ValueError(
+                "SUPPORTED_LANGUAGES must contain at least one language code."
+            )
         return list(dict.fromkeys(normalized))
 
     @field_validator("ai_service_url")
@@ -120,10 +122,11 @@ class Settings(BaseModel):
         return value.strip().rstrip("/")
 
     @model_validator(mode="after")
-    def validate_cross_fields(self) -> "Settings":
+    def validate_cross_fields(self) -> Settings:
         if self.default_language not in self.supported_languages:
             raise ValueError(
-                f"DEFAULT_LANGUAGE '{self.default_language}' must be in SUPPORTED_LANGUAGES."
+                f"DEFAULT_LANGUAGE '{self.default_language}' must be in "
+                "SUPPORTED_LANGUAGES."
             )
         return self
 
@@ -133,7 +136,7 @@ class Settings(BaseModel):
         return bool(self.ai_service_url)
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         """Build Settings from current process environment variables."""
         raw_api_key = os.getenv("AI_SERVICE_API_KEY", "").strip()
         return cls(
@@ -155,7 +158,21 @@ class Settings(BaseModel):
             default_language=os.getenv("DEFAULT_LANGUAGE", "en"),
             supported_languages=_parse_csv(
                 os.getenv("SUPPORTED_LANGUAGES"),
-                ["en", "hi", "pa", "bn", "ta", "te", "mr", "gu", "kn", "ml", "or", "ur", "as"],
+                [
+                    "en",
+                    "hi",
+                    "pa",
+                    "bn",
+                    "ta",
+                    "te",
+                    "mr",
+                    "gu",
+                    "kn",
+                    "ml",
+                    "or",
+                    "ur",
+                    "as",
+                ],
             ),
             max_query_length=int(os.getenv("MAX_QUERY_LENGTH", "1000")),
             enable_feedback=_parse_bool(os.getenv("ENABLE_FEEDBACK"), True),
@@ -170,5 +187,5 @@ class Settings(BaseModel):
 
 @lru_cache
 def get_settings() -> Settings:
-    """Return cached Settings instance (call cache_clear() in tests after env overrides)."""
+    """Return cached Settings instance (clear cache in tests after env overrides)."""
     return Settings.from_env()

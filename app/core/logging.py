@@ -21,7 +21,10 @@ def setup_logging(log_level: str = "INFO") -> None:
     """Configure root logging cleanly without duplicating handlers."""
     level = getattr(logging, log_level.upper(), logging.INFO)
     formatter = logging.Formatter(
-        fmt="%(asctime)s | %(levelname)-8s | %(name)s | req=%(request_id)s | %(message)s",
+        fmt=(
+            "%(asctime)s | %(levelname)-8s | %(name)s | "
+            "req=%(request_id)s | %(message)s"
+        ),
         datefmt="%Y-%m-%dT%H:%M:%S%z",
     )
 

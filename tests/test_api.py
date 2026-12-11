@@ -1,4 +1,4 @@
-"""Comprehensive API tests covering endpoints, validation, errors, CORS, and AI integration."""
+"""API tests covering endpoints, validation, errors, CORS, and AI integration."""
 
 from __future__ import annotations
 
@@ -12,8 +12,8 @@ from app.main import create_app
 from app.schemas.request import QueryRequest
 from app.schemas.response import QueryResponse, SourceReference
 from app.services.ai_pipeline import (
-    HttpAIPipelineService,
     PLACEHOLDER_ANSWER,
+    HttpAIPipelineService,
     get_ai_pipeline_service,
 )
 
@@ -377,14 +377,19 @@ def test_cors_allows_configured_origin_and_blocks_unknown(
         },
     )
     assert preflight.status_code == status.HTTP_200_OK
-    assert preflight.headers.get("access-control-allow-origin") == "http://localhost:3000"
+    assert (
+        preflight.headers.get("access-control-allow-origin") == "http://localhost:3000"
+    )
 
     allowed_get = client.get(
         "/health",
         headers={"Origin": "http://localhost:5173"},
     )
     assert allowed_get.status_code == status.HTTP_200_OK
-    assert allowed_get.headers.get("access-control-allow-origin") == "http://localhost:5173"
+    assert (
+        allowed_get.headers.get("access-control-allow-origin")
+        == "http://localhost:5173"
+    )
 
     blocked_get = client.get(
         "/health",

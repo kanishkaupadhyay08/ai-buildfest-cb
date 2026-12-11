@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, status
@@ -71,7 +71,7 @@ async def health_check(
         status="healthy",
         service=settings.app_name,
         version=settings.app_version,
-        timestamp=datetime.now(timezone.utc),
+        timestamp=datetime.now(UTC),
         ai_integration_status=(
             "configured" if settings.is_ai_configured else "placeholder"
         ),
@@ -138,7 +138,7 @@ async def submit_feedback(
     _validate_supported_language(payload.language, settings)
 
     feedback_id = str(uuid4())
-    received_at = datetime.now(timezone.utc)
+    received_at = datetime.now(UTC)
     logger.info(
         "Feedback accepted id=%s language=%s rating=%d category=%s",
         feedback_id,

@@ -32,9 +32,15 @@ class SourceReference(BaseModel):
 
     model_config = ConfigDict(extra="allow")
 
-    title: str | None = Field(default=None, description="Source document or scheme title.")
-    url: str | None = Field(default=None, description="Official public information URL.")
-    snippet: str | None = Field(default=None, description="Relevant excerpt from the source.")
+    title: str | None = Field(
+        default=None, description="Source document or scheme title."
+    )
+    url: str | None = Field(
+        default=None, description="Official public information URL."
+    )
+    snippet: str | None = Field(
+        default=None, description="Relevant excerpt from the source."
+    )
     score: float | None = Field(
         default=None,
         ge=0.0,
@@ -60,7 +66,9 @@ class QueryResponse(BaseModel):
         }
     )
 
-    success: bool = Field(..., description="Whether the query was processed successfully.")
+    success: bool = Field(
+        ..., description="Whether the query was processed successfully."
+    )
     answer: str | None = Field(
         default=None,
         description="Generated answer in the requested language.",
@@ -80,9 +88,13 @@ class FeedbackResponse(BaseModel):
     """Response returned after accepting user feedback."""
 
     success: bool = Field(default=True)
-    feedback_id: str = Field(..., description="Unique identifier assigned to this feedback.")
+    feedback_id: str = Field(
+        ..., description="Unique identifier assigned to this feedback."
+    )
     message: str = Field(default="Feedback recorded successfully.")
-    received_at: datetime = Field(..., description="UTC timestamp when feedback was received.")
+    received_at: datetime = Field(
+        ..., description="UTC timestamp when feedback was received."
+    )
     error: ErrorDetail | str | None = Field(default=None)
 
 
@@ -95,7 +107,7 @@ class HealthResponse(BaseModel):
     timestamp: datetime = Field(..., description="Current UTC timestamp.")
     ai_integration_status: str = Field(
         ...,
-        description="Current AI module integration mode ('placeholder' or 'configured').",
+        description="AI module integration mode ('placeholder' or 'configured').",
     )
 
 
