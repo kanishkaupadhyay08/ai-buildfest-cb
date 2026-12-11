@@ -85,13 +85,20 @@ class QueryResponse(BaseModel):
 
 
 class FeedbackResponse(BaseModel):
-    """Response returned after accepting user feedback."""
+    """Response returned after validating and acknowledging user feedback."""
 
     success: bool = Field(default=True)
     feedback_id: str = Field(
-        ..., description="Unique identifier assigned to this feedback."
+        ..., description="Unique identifier assigned to this feedback submission."
     )
-    message: str = Field(default="Feedback recorded successfully.")
+    persisted: bool = Field(
+        default=False,
+        description=(
+            "Whether feedback was saved to persistent storage "
+            "(false until storage is configured)."
+        ),
+    )
+    message: str = Field(default="Feedback acknowledged (not persisted to storage).")
     received_at: datetime = Field(
         ..., description="UTC timestamp when feedback was received."
     )

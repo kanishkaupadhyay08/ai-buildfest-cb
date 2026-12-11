@@ -120,9 +120,12 @@ async def submit_query(
 @v1_router.post(
     "/feedback",
     response_model=FeedbackResponse,
-    status_code=status.HTTP_201_CREATED,
+    status_code=status.HTTP_202_ACCEPTED,
     summary="Submit user feedback",
-    description="Records user feedback on an answer for future quality review.",
+    description=(
+        "Validates and acknowledges user feedback. Feedback is currently not "
+        "stored in any database or file storage."
+    ),
     responses={
         422: {"model": ErrorResponse, "description": "Validation or language error"},
         503: {"model": ErrorResponse, "description": "Feedback feature disabled"},
@@ -140,7 +143,7 @@ async def submit_feedback(
     feedback_id = str(uuid4())
     received_at = datetime.now(UTC)
     logger.info(
-        "Feedback accepted id=%s language=%s rating=%d category=%s",
+        "Feedback acknowledged (not stored) id=%s language=%s rating=%d category=%s",
         feedback_id,
         payload.language,
         payload.rating,
@@ -150,7 +153,8 @@ async def submit_feedback(
     return FeedbackResponse(
         success=True,
         feedback_id=feedback_id,
-        message="Feedback recorded successfully.",
+        persisted=False,
+        message="Feedback acknowledged (not persisted to storage).",
         received_at=received_at,
         error=None,
     )

@@ -249,13 +249,28 @@ def test_feedback_endpoint_success(client: TestClient) -> None:
             "comment": "Very helpful!",
         },
     )
-    assert response.status_code == status.HTTP_201_CREATED
+    assert response.status_code == status.HTTP_202_ACCEPTED
     data = response.json()
     assert data["success"] is True
-    assert data["message"] == "Feedback recorded successfully."
+    assert data["persisted"] is False
+    assert data["message"] == "Feedback acknowledged (not persisted to storage)."
+    assert "recorded" not in data["message"].lower()
+    assert "saved" not in data["message"].lower()
     assert data["feedback_id"]
     assert data["received_at"]
     assert data["error"] is None
+
+
+def test_feedback_openapi_contract_reflects_non_persistent_202(
+    client: TestClient,
+) -> None:
+    schema = client.get("/openapi.json").json()
+    feedback_post = schema["paths"]["/api/v1/feedback"]["post"]
+    assert "202" in feedback_post["responses"]
+    assert "201" not in feedback_post["responses"]
+    assert "not stored" in feedback_post["description"].lower()
+    feedback_props = schema["components"]["schemas"]["FeedbackResponse"]["properties"]
+    assert feedback_props["persisted"]["default"] is False
 
 
 def test_feedback_endpoint_when_disabled(test_settings: Settings) -> None:
@@ -328,6 +343,8 @@ def test_query_exceeds_max_length(client: TestClient) -> None:
         {"query": "Test", "language": "en", "rating": 6},
         {"query": "   ", "language": "en", "rating": 3},
         {"query": "Test", "language": "fr", "rating": 3},
+        {"query": "Test", "language": "en", "rating": 4, "category": "invalid"},
+        {"query": "Test", "language": "en", "rating": 4, "extra_field": "bad"},
     ],
 )
 def test_feedback_validation_errors(

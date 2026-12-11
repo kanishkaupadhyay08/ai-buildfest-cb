@@ -121,6 +121,10 @@ When the AI/RAG pipeline provides citations, `sources` accepts objects with `{ "
 
 ### `POST /api/v1/feedback` — Submit User Feedback
 
+Validates and acknowledges user feedback (`202 Accepted`).
+
+> **Note:** Feedback is currently **acknowledged only and not stored** in any database, file, or in-memory store (`"persisted": false`). Only summary metadata (`feedback_id`, `language`, `rating`, `category`) is written to application logs.
+
 **Request (`FeedbackRequest`)**
 ```json
 {
@@ -133,12 +137,13 @@ When the AI/RAG pipeline provides citations, `sources` accepts objects with `{ "
 }
 ```
 
-**Response (`201 Created` — `FeedbackResponse`)**
+**Response (`202 Accepted` — `FeedbackResponse`)**
 ```json
 {
   "success": true,
   "feedback_id": "550e8400-e29b-41d4-a716-446655440000",
-  "message": "Feedback recorded successfully.",
+  "persisted": false,
+  "message": "Feedback acknowledged (not persisted to storage).",
   "received_at": "2026-12-11T04:30:00Z",
   "error": null
 }
